@@ -1,0 +1,44 @@
+<div class="container">
+  <div class="form-section">
+    <h2>🎵 Add New Song</h2>
+    <input [(ngModel)]="newSong.title" placeholder="Title" />
+    <input [(ngModel)]="newSong.artist" placeholder="Artist" />
+    <input [(ngModel)]="newSong.genre" placeholder="Genre" />
+    <input [(ngModel)]="newSong.tags" placeholder="Tags (comma separated)" />
+    <button (click)="addSong()">➕ Add Song</button>
+  </div>
+
+  <hr />
+
+  <div class="songs-section">
+    <h2>🎼 All Songs ({{ songs.length }})</h2>
+    <ul *ngIf="songs.length > 0; else noSongs">
+      <li *ngFor="let song of songs" class="song-item">
+        <strong>{{ song.title }}</strong> - {{ song.artist }} 
+        <br>
+        <small>Genre: {{ song.genre }} | Tags: [{{ song.tags.join(', ') }}]</small>
+      </li>
+    </ul>
+    <ng-template #noSongs>
+      <p>No songs yet. Add one to get started! 🎶</p>
+    </ng-template>
+  </div>
+
+  <hr />
+
+  <div class="search-section">
+    <h3>🔍 Search by Tag</h3>
+    <input [(ngModel)]="tagQuery" placeholder="Enter tag to search" />
+    <button (click)="searchByTag()">🔎 Search</button>
+
+    <div *ngIf="recommendations.length > 0" class="recommendations">
+      <h4>✨ Recommendations ({{ recommendations.length }})</h4>
+      <ul>
+        <li *ngFor="let rec of recommendations" class="rec-item">
+          <strong>{{ rec.title }}</strong> - {{ rec.artist }}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+

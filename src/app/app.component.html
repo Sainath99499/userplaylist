@@ -1,0 +1,35 @@
+<div class="container">
+  <h1>{{ title }}</h1>
+
+  <div class="add-section">
+    <h3>Add Song</h3>
+    <input [(ngModel)]="newSong.title" placeholder="Title" />
+    <input [(ngModel)]="newSong.artist" placeholder="Artist" />
+    <input [(ngModel)]="newSong.genre" placeholder="Genre" />
+    <input [(ngModel)]="tagInput" placeholder="Tags (comma separated)" />
+    <button (click)="addSong()">Add Song</button>
+  </div>
+
+  <div class="songs-section">
+    <h3>All Songs</h3>
+    <ul>
+      <li *ngFor="let song of songs">
+        🎵 {{ song.title }} — {{ song.artist }} [{{ (song.tags || []).join(', ') }}]
+        <button (click)="deleteSong(song._id!)">❌ Delete</button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="recommend-section">
+    <h3>Recommend by Tag</h3>
+    <input [(ngModel)]="recommendTag" placeholder="Enter tag (e.g. chill)" />
+    <button (click)="recommendByTag()">Get Recommendations</button>
+
+    <ul>
+      <li *ngFor="let song of recommendedSongs">
+        🌟 {{ song.title }} — {{ song.artist }}
+      </li>
+    </ul>
+  </div>
+</div>
+

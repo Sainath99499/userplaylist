@@ -1,0 +1,25 @@
+<div class="song-form">
+  <h2>Add Song</h2>
+  <input [(ngModel)]="newSong.title" placeholder="Title">
+  <input [(ngModel)]="newSong.artist" placeholder="Artist">
+  <input [(ngModel)]="newSong.genre" placeholder="Genre">
+  <input [(ngModel)]="newSong.tags" placeholder="Tags (comma separated)">
+  <button (click)="addSong()">Add Song</button>
+
+  <h3>All Songs</h3>
+  <ul>
+    <li *ngFor="let song of songs">
+      {{ song.title }} - {{ song.artist }} ({{ song.genre }}) [{{ song.tags }}]
+    </li>
+  </ul>
+
+  <h3>Recommend by Tag</h3>
+  <input [(ngModel)]="tagQuery" placeholder="Enter tag">
+  <button (click)="getRecommendations()">Get Recommendations</button>
+
+  <ul>
+    <li *ngFor="let rec of recommendations">
+      🎵 {{ rec.title }} - {{ rec.artist }}
+    </li>
+  </ul>
+</div>

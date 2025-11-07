@@ -1,0 +1,8 @@
+<h2>🎧 Recommended for You</h2>
+
+<div *ngFor="let rec of recommendations" class="song-card">
+  <h3>{{ rec.title }} - {{ rec.artist }}</h3>
+  <p>Tags: {{ rec.tags?.join(', ') || 'N/A' }}</p>
+  <small>Score: {{ rec.score }}</small>
+</div>
+
